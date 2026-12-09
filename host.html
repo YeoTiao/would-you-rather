@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Would You Rather · Host</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><i></i><span>Would You Rather</span></div>
+  <div class="meta" id="roundLbl"></div>
+</header>
+<main class="wrap">
+  <section id="vLoad" class="msg"><h2>Loading the host screen…</h2><p id="loadMsg">Connecting.</p></section>
+
+  <section id="vHost" class="host hide">
+    <div class="stage">
+      <div id="hLobby" class="lobby">
+        <h1>Your <b>questions</b></h1>
+        <p>One question per line: <b>Title :: Option A | Option B</b>. The title is optional. You can also split options with " or ".</p>
+        <textarea id="qIn" class="field" spellcheck="false"></textarea>
+        <div class="row" style="max-width:520px"><button class="btn" id="saveQ">Save questions</button><button class="btn ghost" id="defaultQ">Restore default list</button></div>
+        <p class="hint" id="qCount" style="margin-top:10px"></p>
+      </div>
+      <div id="hGame" class="hide">
+        <div class="qn" id="hQn"></div>
+        <h1>Would you rather…</h1>
+        <div class="duel">
+          <div class="pan a" id="hA"><div><small>Option A</small><h3></h3></div><div><div class="n"></div><div class="bar"><i></i></div></div></div>
+          <div class="pan b" id="hB"><div><small>Option B</small><h3></h3></div><div><div class="n"></div><div class="bar"><i></i></div></div></div>
+        </div>
+        <div class="status" id="hStatus"></div>
+        <div class="slot hide" id="hSlot">
+          <div><div class="lbl" id="slotLbl"></div><div class="reel"><div class="win"></div><div class="strip" id="strip"></div></div></div>
+          <div class="acts"><button class="btn" id="reroll">Pick again</button><button class="btn ghost" id="toNext">Next question</button></div>
+        </div>
+      </div>
+    </div>
+    <aside class="rail">
+      <div class="box"><h3>Join on your phone</h3><div class="qr" id="qr"></div><div class="link" id="joinUrl"></div></div>
+      <div class="box"><div class="hint" style="margin:0">Players joined</div><div class="big" id="pCount">0</div><div class="hint" id="vCount" style="margin:6px 0 0"></div></div>
+      <div class="box">
+        <button class="btn" id="bMain">Start game</button>
+        <div class="row" style="margin-top:8px"><button class="btn ghost" id="bPrev">Back</button><button class="btn ghost" id="bSkip">Skip</button></div>
+        <button class="btn ghost" id="bEdit" style="margin-top:8px">Edit questions</button>
+        <button class="btn ghost" id="bReset" style="margin-top:8px">New game (clear players)</button>
+        <p class="hint" id="resetHint" style="margin:8px 0 0"></p>
+      </div>
+    </aside>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script type="module" src="host.js"></script>
+</body>
+</html>
