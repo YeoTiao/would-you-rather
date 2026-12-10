@@ -6,8 +6,9 @@
 <title>Would You Rather · Host</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://api.fontshare.com"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -20,10 +21,10 @@
   <section id="vHost" class="host hide">
     <div class="stage">
       <div id="hLobby" class="lobby">
-        <h1>Your <b>questions</b></h1>
+        <h1>Your questions</h1>
         <p>One question per line: <b>Title :: Option A | Option B</b>. The title is optional. You can also split options with " or ".</p>
         <textarea id="qIn" class="field" spellcheck="false"></textarea>
-        <div class="row" style="max-width:520px"><button class="btn" id="saveQ">Save questions</button><button class="btn ghost" id="defaultQ">Restore default list</button></div>
+        <div class="row" style="max-width:520px"><button class="btn primary" id="saveQ">Save questions</button><button class="btn" id="defaultQ">Restore default list</button></div>
         <p class="hint" id="qCount" style="margin-top:10px"></p>
       </div>
       <div id="hGame" class="hide">
@@ -36,7 +37,7 @@
         <div class="status" id="hStatus"></div>
         <div class="slot hide" id="hSlot">
           <div><div class="lbl" id="slotLbl"></div><div class="reel"><div class="win"></div><div class="strip" id="strip"></div></div></div>
-          <div class="acts"><button class="btn" id="reroll">Pick again</button><button class="btn ghost" id="toNext">Next question</button></div>
+          <div class="acts"><button class="btn" id="reroll">Pick again</button><button class="btn" id="toNext">Next question</button></div>
         </div>
       </div>
     </div>
@@ -44,10 +45,10 @@
       <div class="box"><h3>Join on your phone</h3><div class="qr" id="qr"></div><div class="link" id="joinUrl"></div></div>
       <div class="box"><div class="hint" style="margin:0">Players joined</div><div class="big" id="pCount">0</div><div class="hint" id="vCount" style="margin:6px 0 0"></div></div>
       <div class="box">
-        <button class="btn" id="bMain">Start game</button>
-        <div class="row" style="margin-top:8px"><button class="btn ghost" id="bPrev">Back</button><button class="btn ghost" id="bSkip">Skip</button></div>
-        <button class="btn ghost" id="bEdit" style="margin-top:8px">Edit questions</button>
-        <button class="btn ghost" id="bReset" style="margin-top:8px">New game (clear players)</button>
+        <button class="btn primary" id="bMain">Start game</button>
+        <div class="row" style="margin-top:8px"><button class="btn" id="bPrev">Back</button><button class="btn" id="bSkip">Skip</button></div>
+        <button class="btn" id="bEdit" style="margin-top:8px">Edit questions</button>
+        <button class="btn" id="bReset" style="margin-top:8px">New game (clear players)</button>
         <p class="hint" id="resetHint" style="margin:8px 0 0"></p>
       </div>
     </aside>

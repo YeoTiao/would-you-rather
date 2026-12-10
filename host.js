@@ -55,7 +55,7 @@ function start() {
     }
 
     const q = qs[S.qIndex];
-    $("hQn").textContent = ph === "done" ? "Game over · thanks for playing" : "Question " + (S.qIndex + 1) + " of " + qs.length + (q.t ? " · " + q.t : "");
+    $("hQn").textContent = ph === "done" ? "Game over. Thanks for playing!" : (q.t || "Question " + (S.qIndex + 1) + " of " + qs.length);
     const reveal = ph !== "voting";
     const hot = ph === "spinning" || ph === "picked";
     for (const c of ["a", "b"]) {
@@ -92,7 +92,7 @@ function start() {
     const t = tally(S, votes);
     if (!t.a.length && !t.b.length) return;
     let side = null, note;
-    if (t.a.length && t.b.length && t.a.length !== t.b.length) { side = t.a.length < t.b.length ? "a" : "b"; note = "Less popular"; }
+    if (t.a.length && t.b.length && t.a.length !== t.b.length) { side = t.a.length < t.b.length ? "a" : "b"; note = "Naughty list"; }
     else if (!t.a.length || !t.b.length) { side = t.a.length ? "a" : "b"; note = "Everyone picked this"; }
     else note = "Tie";
     let pool = side ? t[side].slice() : t.a.concat(t.b);
@@ -117,7 +117,7 @@ function start() {
     strip.replaceChildren(...seq.map(n => { const d = document.createElement("div"); d.textContent = n; return d; }));
     const q = S.questions[S.qIndex], lose = S.loser;
     const b = document.createElement("b"); b.textContent = lose ? "“" + q[lose] + "”" : "everyone";
-    $("slotLbl").replaceChildren("Picking from ", b, " (" + pool.length + (pool.length === 1 ? " person)" : " people)"));
+    $("slotLbl").replaceChildren("Santa is picking from ", b, " (" + pool.length + (pool.length === 1 ? " person)" : " people)"));
     strip.style.transition = "none"; strip.style.transform = "translateY(0)";
     void strip.offsetHeight;
     const dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 4200;

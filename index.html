@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Would You Rather</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://api.fontshare.com"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -17,14 +18,14 @@
   <section id="vLoad" class="msg"><h2>Loading the game…</h2><p id="loadMsg">Connecting.</p></section>
 
   <section id="vJoin" class="join hide">
-    <h1>Would you <b>rather</b>…</h1>
-    <p>Enter your name to join. Your name only shows up if you get picked to explain.</p>
-    <form id="joinForm"><input id="nameIn" class="field" maxlength="30" placeholder="Your name" autocomplete="given-name" required><button class="btn">Join game</button></form>
+    <h1>Join the Christmas game</h1>
+    <p>Enter your name. It only shows if you get picked to explain your answer.</p>
+    <form id="joinForm"><input id="nameIn" class="field" maxlength="30" placeholder="Your name" autocomplete="given-name" required><button class="btn primary">Join game</button></form>
   </section>
 
   <section id="vPlay" class="play hide">
     <div class="hi" id="hiName"></div>
-    <div id="pWait" class="msg" style="margin:8vh auto"><h2>You're in</h2><p>Waiting for the host to start the next question<span class="dots"></span></p></div>
+    <div id="pWait" class="msg" style="margin:8vh auto"><h2>You're in</h2><p>Waiting for the next question<span class="dots"></span></p></div>
     <div id="pQ" class="hide">
       <div class="qn" id="pQn"></div>
       <h2>Would you rather…</h2>

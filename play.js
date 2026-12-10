@@ -20,7 +20,7 @@ function start() {
     show("pWait", !live); show("pQ", live);
     if (!live) { $("pWait").querySelector("h2").textContent = ph === "done" ? "That's a wrap. Thanks for playing!" : "You're in"; return; }
 
-    $("pQn").textContent = "Question " + (S.qIndex + 1) + " of " + S.questions.length + (q.t ? " · " + q.t : "");
+    $("pQn").textContent = q.t || "Question " + (S.qIndex + 1) + " of " + S.questions.length;
     const t = tally(S, votes), tot = t.a.length + t.b.length;
     const mine = votes[pid] && votes[pid].round === S.round ? votes[pid].choice : null;
     const open = ph === "voting";
@@ -41,7 +41,7 @@ function start() {
     if (hot) {
       const isMe = ph === "picked" && S.pickedId === pid;
       $("pHot").classList.toggle("me", isMe);
-      $("hotK").textContent = ph === "spinning" ? "Picking someone" : (isMe ? "You're in the hot seat" : "In the hot seat");
+      $("hotK").textContent = ph === "spinning" ? "Santa is picking someone" : (isMe ? "You're in the hot seat" : "In the hot seat");
       $("hotN").textContent = ph === "spinning" ? "…" : (isMe ? "Explain yourself!" : (S.pickedName || ""));
       $("hotS").textContent = ph === "picked" && S.pickedChoice ? "Why would you rather " + q[S.pickedChoice].charAt(0).toLowerCase() + q[S.pickedChoice].slice(1) + "?" : "";
     }
