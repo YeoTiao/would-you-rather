@@ -1,5 +1,6 @@
 import { db, configured, ref, onValue, set, update, remove, $, show, tally, notConfigured } from "./common.js";
 import { QUESTIONS } from "./questions.js";
+import { avatarSVG, hopStyle } from "./avatars.js";
 
 if (!configured) notConfigured();
 else start();
@@ -33,6 +34,34 @@ function start() {
     catch (e) { $("hStatus").textContent = "Couldn't save. Check your connection and the database rules."; }
   }
 
+
+  // ---------- roster (keyed, so a new arrival pops in once and nobody else restarts) ----------
+  const tiles = new Map();
+  function renderRoster() {
+    const wrap = $("roster");
+    for (const [id, el] of tiles) if (!players[id]) { el.remove(); tiles.delete(id); }
+    const ids = Object.keys(players).sort((a, b) => (players[a].at || 0) - (players[b].at || 0));
+    for (const id of ids) {
+      const p = players[id] || {};
+      let el = tiles.get(id);
+      if (!el) {
+        el = document.createElement("div"); el.className = "tile pop";
+        el.innerHTML = '<div class="av"><span class="sh"></span><div class="art"></div></div><div class="nm"></div>';
+        el.querySelector(".av").setAttribute("style", hopStyle(id));
+        tiles.set(id, el); wrap.append(el);
+      }
+      const sig = (p.char || "") + "|" + (p.color || "") + "|" + (p.name || "");
+      if (el.dataset.sig !== sig) {
+        el.dataset.sig = sig;
+        el.querySelector(".art").innerHTML = avatarSVG(p.char, p.color || id);
+        el.querySelector(".nm").textContent = p.name || "Someone";
+      }
+    }
+    show("rosterEmpty", !ids.length);
+    const n = ids.length;
+    $("lobbySub").textContent = n ? n + (n === 1 ? " player is in. " : " players are in. ") + "Press Start game when everyone is here." : "Scan the QR code to join. Press Start game when everyone is in.";
+  }
+
   // ---------- render ----------
   function render() {
     const qs = (S && S.questions) || [], ph = S ? S.phase : "lobby";
@@ -49,8 +78,10 @@ function start() {
     $("bEdit").disabled = spinning;
 
     if (lobby) {
+      renderRoster();
+      $("qSummary").textContent = "Edit questions (" + qs.length + ")";
       main.textContent = "Start game"; main.disabled = !qs.length;
-      $("qCount").textContent = qs.length ? qs.length + " questions ready. Press Start game when everyone has joined." : "No questions yet.";
+      $("qCount").textContent = qs.length ? qs.length + " questions ready." : "No questions yet.";
       return;
     }
 
@@ -148,11 +179,12 @@ function start() {
   $("toNext").onclick = () => { if (S && S.phase === "picked" && !spinning) next(); };
   $("bPrev").onclick = () => { if (S && S.qIndex > 0) goTo(S.qIndex - 1); };
   $("bSkip").onclick = () => { if (S && S.qIndex < S.questions.length - 1) goTo(S.qIndex + 1); };
-  $("bEdit").onclick = () => { $("qIn").value = toText((S && S.questions) || []); save({ phase: "lobby" }); };
+  $("bEdit").onclick = () => { $("qIn").value = toText((S && S.questions) || []); $("qDetails").open = true; save({ phase: "lobby" }); };
   $("defaultQ").onclick = () => { $("qIn").value = toText(QUESTIONS); $("qCount").textContent = "Default list restored. Press Save questions to use it."; };
   $("saveQ").onclick = () => {
     const qs = parseQs($("qIn").value);
     if (!qs.length) { $("qCount").textContent = "No questions found. Use one per line: Title :: Option A | Option B"; return; }
+    $("qDetails").open = false;
     save({ questions: qs, qIndex: 0, phase: "lobby", round: newRound() });
   };
   $("bReset").onclick = async () => {
@@ -171,6 +203,10 @@ function start() {
   // ---------- join link + QR ----------
   const joinUrl = new URL("./", location.href).href;
   $("joinUrl").textContent = joinUrl;
+  $("copyLink").onclick = async () => {
+    try { await navigator.clipboard.writeText(joinUrl); $("copyLink").textContent = "Copied"; } catch (_) { $("copyLink").textContent = "Select the link above to copy"; }
+    setTimeout(() => { $("copyLink").textContent = "Copy link"; }, 2000);
+  };
   if (window.QRCode) new QRCode($("qr"), { text: joinUrl, width: 360, height: 360, colorDark: "#1E1E1E", colorLight: "#ffffff" });
 
   // ---------- live data ----------

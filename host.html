@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://api.fontshare.com"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -21,11 +21,17 @@
   <section id="vHost" class="host hide">
     <div class="stage">
       <div id="hLobby" class="lobby">
-        <h1>Your questions</h1>
-        <p>One question per line: <b>Title :: Option A | Option B</b>. The title is optional. You can also split options with " or ".</p>
-        <textarea id="qIn" class="field" spellcheck="false"></textarea>
-        <div class="row" style="max-width:520px"><button class="btn primary" id="saveQ">Save questions</button><button class="btn" id="defaultQ">Restore default list</button></div>
-        <p class="hint" id="qCount" style="margin-top:10px"></p>
+        <h1>Waiting for players</h1>
+        <p class="sub" id="lobbySub">Scan the QR code to join. Press Start game when everyone is in.</p>
+        <div id="roster" class="roster" aria-live="polite"></div>
+        <p class="empty" id="rosterEmpty">Nobody is here yet. Scan the QR code to join.</p>
+        <details class="edit" id="qDetails">
+          <summary id="qSummary">Edit questions</summary>
+          <p>One question per line: <b>Title :: Option A | Option B</b>. The title is optional. You can also split options with " or ".</p>
+          <textarea id="qIn" class="field" spellcheck="false"></textarea>
+          <div class="row" style="max-width:520px"><button class="btn" id="saveQ">Save questions</button><button class="btn" id="defaultQ">Restore default list</button></div>
+          <p class="hint" id="qCount" style="margin-top:10px"></p>
+        </details>
       </div>
       <div id="hGame" class="hide">
         <div class="qn" id="hQn"></div>
@@ -42,7 +48,8 @@
       </div>
     </div>
     <aside class="rail">
-      <div class="box"><h3>Join on your phone</h3><div class="qr" id="qr"></div><div class="link" id="joinUrl"></div></div>
+      <div class="box"><h3>Join on your phone</h3><div class="qr" id="qr"></div>
+        <details class="linkbox"><summary>Show link</summary><div class="link" id="joinUrl"></div><button class="btn" id="copyLink" type="button">Copy link</button></details></div>
       <div class="box"><div class="hint" style="margin:0">Players joined</div><div class="big" id="pCount">0</div><div class="hint" id="vCount" style="margin:6px 0 0"></div></div>
       <div class="box">
         <button class="btn primary" id="bMain">Start game</button>
@@ -55,6 +62,6 @@
   </section>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script type="module" src="host.js"></script>
+<script type="module" src="host.js?v=3"></script>
 </body>
 </html>

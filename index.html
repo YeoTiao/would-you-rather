@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://api.fontshare.com"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -19,13 +19,26 @@
 
   <section id="vJoin" class="join hide">
     <h1>Join the Christmas game</h1>
-    <p>Enter your name. It only shows if you get picked to explain your answer.</p>
-    <form id="joinForm"><input id="nameIn" class="field" maxlength="30" placeholder="Your name" autocomplete="given-name" required><button class="btn primary">Join game</button></form>
+    <p>Pick a name and a character. Your name only shows if you get picked to explain your answer.</p>
+    <form id="joinForm">
+      <div class="preview"><div class="av big"><span class="sh"></span><div class="art" id="prevAv"></div></div></div>
+      <input id="nameIn" class="field" maxlength="30" placeholder="Your name" autocomplete="given-name" required>
+      <div class="plabel" id="lblChar">Character</div>
+      <div class="chars" id="chars" role="radiogroup" aria-labelledby="lblChar"></div>
+      <div class="plabel" id="lblCol">Colour</div>
+      <div class="cols" id="cols" role="radiogroup" aria-labelledby="lblCol"></div>
+      <button class="btn primary">Join game</button>
+    </form>
   </section>
 
   <section id="vPlay" class="play hide">
-    <div class="hi" id="hiName"></div>
-    <div id="pWait" class="msg" style="margin:8vh auto"><h2>You're in</h2><p>Waiting for the next question<span class="dots"></span></p></div>
+    <div class="hi"><span class="mini" id="hiAv"></span><span id="hiName"></span></div>
+    <div id="pWait" class="msg wait">
+      <div class="av big"><span class="sh"></span><div class="art" id="meAv"></div></div>
+      <h2>You're in</h2>
+      <p>Waiting for the next question<span class="dots"></span></p>
+      <button class="btn" id="changeLook" type="button">Change character</button>
+    </div>
     <div id="pQ" class="hide">
       <div class="qn" id="pQn"></div>
       <h2>Would you rather…</h2>
@@ -36,6 +49,6 @@
     </div>
   </section>
 </main>
-<script type="module" src="play.js"></script>
+<script type="module" src="play.js?v=3"></script>
 </body>
 </html>
